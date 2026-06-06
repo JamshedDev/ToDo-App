@@ -1,0 +1,229 @@
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Body */
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4faf7;
+    color:#1f3d2b;
+    padding:20px;
+}
+
+
+/* Title */
+
+.header-title{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:40px;
+    color:#26654b;
+    font-weight:600;
+}
+
+
+/* Minimal Navbar */
+
+nav{
+    width:100%;
+    padding:15px 0;
+    margin-bottom:30px;
+    background-color: #1b4332;
+    color: white;
+    border-bottom:1px solid #d7e8df;
+}
+
+.nav-left{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+.nav-left a{
+    text-decoration:none;
+    color:#ffffff;
+    font-size:17px;
+    font-weight:500;
+
+    transition:.3s;
+}
+
+.nav-left a:hover{
+    color:#03130c;
+}
+
+
+/* Form */
+
+.add-task{
+    display:flex;
+    justify-content:center;
+    margin-bottom:35px;
+}
+
+.add-task form{
+    display:flex;
+    gap:12px;
+}
+
+.add-task input{
+
+    width:320px;
+
+    padding:12px;
+
+    border:1px solid #b7d6c2;
+
+    border-radius:8px;
+
+    outline:none;
+
+    background:white;
+}
+
+.add-task input:focus{
+    border-color:#40916c;
+}
+
+
+.add-task button{
+
+    border:none;
+
+    padding:12px 20px;
+
+    background:#40916c;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.add-task button:hover{
+    background:#2d6a4f;
+}
+
+
+/* Layout */
+
+.todo-task{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+}
+
+
+/* Cards */
+
+.todo-task-left,
+.todo-task-right{
+
+    width:45%;
+
+    min-width:320px;
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:22px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.todo-task-left h2,
+.todo-task-right h2{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+    color:#1b4332;
+}
+
+
+/* Tables */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+
+    background:#40916c;
+
+    color:white;
+
+    padding:14px;
+
+    font-weight:500;
+}
+
+td{
+
+    padding:14px;
+
+    border-bottom:1px solid #edf3ef;
+}
+
+tr:hover{
+    background:#f3faf6;
+}
+
+
+/* Actions */
+
+td a{
+
+    text-decoration:none;
+
+    margin-left:10px;
+
+    color:#2d6a4f;
+
+    font-size:15px;
+}
+
+td a:hover{
+    color:#1b4332;
+}
+
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .todo-task{
+        flex-direction:column;
+    }
+
+    .todo-task-left,
+    .todo-task-right{
+        width:100%;
+    }
+
+    .add-task form{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .add-task input{
+        width:100%;
+    }
+
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Django Todo App</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <header>
+      <center class="header-title">Django ToDo App</center>
+
+      <nav>
+        <div class="nav-left">
+          <a href="">Home</a>
+          <a href="">Contact</a>
+          <a href="">About</a>
+        </div>
+      </nav>
+
+      <!-- Add Task Form -->
+      <div class="add-task">
+        <form action="{% url 'addtask' %}" method="post">
+          {% csrf_token %}
+          <input type="text" name="q" placeholder="Enter Your Task" required />
+          <button type="submit">Add Todo</button>
+        </form>
+      </div>
+
+      <main class="todo-task">
+        <!-- Incomplete Tasks -->
+        <div class="todo-task-left">
+          <h2>Todo List</h2>
+
+          <table border="2">
+            <thead>
+              <tr>
+                <th>Incomplete Tasks</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% if alldata %} {% for data in alldata %}
+
+              <tr>
+                <td>
+                  {{ data.task }}
+
+                  <a href=""> Edit ✏️ </a>
+
+                  <a href=""> ☑️ </a>
+                </td>
+              </tr>
+
+              {% endfor %} {% else %}
+
+              <tr>
+                <td>No pending tasks</td>
+              </tr>
+
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Completed Tasks -->
+        <div class="todo-task-right">
+          <h2>Completed Tasks</h2>
+
+          <table border="2">
+            <thead>
+              <tr>
+                <th>Completed Task</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% if completed_task %} {% for task in completed_task %}
+
+              <tr>
+                <td>
+                  {{ task.task }}
+
+                  <a href=""> Edit ✏️ </a>
+                </td>
+              </tr>
+
+              {% endfor %} {% else %}
+
+              <tr>
+                <td>No completed tasks</td>
+              </tr>
+
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </header>
+  </body>
+</html>
