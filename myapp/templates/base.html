@@ -11,17 +11,18 @@
 
   <body>
     <header>
-      <center class="header-title">Django ToDo App</center>
+      <center class="header-title">JAMSHED ToDo App </center>
 
       <nav>
         <div class="nav-left">
-          <a href="">Home</a>
-          <a href="">Contact</a>
-          <a href="">About</a>
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          <a href="{% url 'about' %}">About</a>
         </div>
       </nav>
 
       <!-- Add Task Form -->
+      {% block content %}
       <div class="add-task">
         <form action="{% url 'addtask' %}" method="post">
           {% csrf_token %}
@@ -48,43 +49,42 @@
               <tr>
                 <td>
                   {{ data.task }}
-
-                  <a href=""> Edit ✏️ </a>
-
-                  <a href=""> ☑️ </a>
+                  <a href="{% url 'update' data.id %}"> Edit ✏️ </a>
+                  <a href="{% url 'task_finish' data.id %}"> ☑️ </a>
                 </td>
-              </tr>
+            </tr>
+            
+            {% endfor %} {% else %}
 
-              {% endfor %} {% else %}
-
-              <tr>
+            <tr>
                 <td>No pending tasks</td>
-              </tr>
+            </tr>
+            
+            {% endif %}
+        </tbody>
+    </table>
+</div>
 
-              {% endif %}
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Completed Tasks -->
-        <div class="todo-task-right">
-          <h2>Completed Tasks</h2>
-
-          <table border="2">
-            <thead>
-              <tr>
+<!-- Completed Tasks -->
+<div class="todo-task-right">
+    <h2>Completed Tasks</h2>
+    
+    <table border="2">
+        <thead>
+            <tr>
                 <th>Completed Task</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {% if completed_task %} {% for task in completed_task %}
-
-              <tr>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% if completed_task %} {% for task in completed_task %}
+            
+            <tr>
                 <td>
-                  {{ task.task }}
-
-                  <a href=""> Edit ✏️ </a>
+                    {{ task.task }}
+                    <!-- <a href="{% url 'update' task.id %}"> Edit ✏️ </a> -->
+                  <a href="{% url 'task_undo' task.id %}"> Unchecked ✏️ </a>
+                  <a href="{% url 'delete' task.id %}"> Delete ❌ </a>
                 </td>
               </tr>
 
@@ -99,6 +99,7 @@
           </table>
         </div>
       </main>
+      {% endblock %}
     </header>
   </body>
 </html>

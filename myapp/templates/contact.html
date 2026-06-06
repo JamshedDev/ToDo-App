@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="contact-container">
+
+    <div class="contact-card">
+
+        <h1>
+            Contact Us
+        </h1>
+
+        <p class="contact-subtitle">
+
+            Have feedback, questions, or suggestions? Send us a message.
+
+        </p>
+
+
+        <form action="https://formspree.io/f/xykordkr" method="POST" class="contact-form">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="Phone"
+                name="Phone"
+                placeholder="Enter your Contact"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+            >
+
+        
+
+            <textarea
+                name="message"
+                rows="4"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+
+            <button type="submit">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="contact-info">
+
+        <div class="info-box">
+
+            <h3>Email</h3>
+
+            <p>
+                jamshed.div@gmail.com
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>Response Time</h3>
+
+            <p>
+                Within 24 Hours
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>Status</h3>
+
+            <p>
+                Always Building Features 🙂
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
