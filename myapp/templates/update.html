@@ -2,23 +2,43 @@
 
 {% block content %}
 
-<div class="update-container">
+<div class="update-wrapper">
 
-    <form action="" method="POST">
+    <div class="update-card">
 
-        {% csrf_token %}
+        <h1>Update Task</h1>
 
-        <input
-            type="text"
-            name="query"
-            value="{{ data.task }}"
-        >
+        <p class="update-subtitle">
+            Edit your task and save changes
+        </p>
 
-        <button type="submit">
-            Update Task
-        </button>
+        <form action="" method="POST" class="update-form">
 
-    </form>
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="query"
+                value="{{ data.task }}"
+                placeholder="Update your task"
+                required
+            >
+
+            <div class="update-buttons">
+
+                <button type="submit" class="save-btn">
+                    ✔ Save Changes
+                </button>
+
+                <a href="{% url 'home' %}" class="cancel-btn">
+                    ← Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
